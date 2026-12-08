@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SellosQR — Fidelización digital para tu negocio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3EC; --card:#FFFFFF; --ink:#221A14; --mut:#8A7B6B;
+  --acc:#E05D38; --acc-d:#C24A28; --honey:#F2B33D; --line:#EAE1D3;
+  --ok:#2F9E6E; --dark:#191310;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Fraunces',serif;font-size:23px;font-weight:700;letter-spacing:-.02em}
+.logo em{font-style:normal;color:var(--acc)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:600}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:#F7F3EC!important;padding:9px 16px;border-radius:99px}
+.nav-cta:hover{background:var(--acc)!important}
+
+/* ===== HERO ===== */
+.hero{padding:76px 0 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -80px,rgba(224,93,56,.10),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--acc-d);letter-spacing:.03em;margin-bottom:22px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:600;letter-spacing:-.025em;line-height:1.04;max-width:760px;margin:0 auto}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero p.sub{max-width:520px;margin:20px auto 30px;color:var(--mut);font-size:16.5px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:14.5px;text-decoration:none;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#F7F3EC}
+.btn-dark:hover{background:#000}
+.btn-acc{background:var(--acc);color:#fff;box-shadow:0 8px 24px rgba(224,93,56,.3)}
+.btn-acc:hover{background:var(--acc-d)}
+.hero-tags{display:flex;gap:18px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.hero-tags span{font-size:12.5px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}
+.hero-tags b{color:var(--ink)}
+
+/* mini phone in hero */
+.mini-card{max-width:340px;margin:44px auto 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(34,26,20,.10);text-align:left}
+.mini-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mini-name{font-family:'Fraunces',serif;font-weight:700;font-size:16px}
+.mini-sub{font-size:11px;color:var(--mut)}
+.mini-qr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.mini-qr img{width:110px;display:block;margin:0 auto;border-radius:8px}
+.mini-stamps{display:flex;gap:7px;margin:14px 0 10px;justify-content:center}
+.mini-stamp{width:30px;height:30px;border-radius:50%;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:13px}
+.mini-stamp.on{border-color:var(--honey);background:linear-gradient(135deg,#FBE3B0,#F2B33D);color:#7a4d00}
+.mini-bar{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;margin-bottom:8px}
+.mini-bar i{display:block;height:100%;width:66%;background:linear-gradient(90deg,var(--acc),var(--honey));border-radius:4px}
+.mini-cta{background:var(--ink);color:#F7F3EC;text-align:center;border-radius:12px;padding:10px;font-size:12.5px;font-weight:700}
+
+/* ===== STEPS ===== */
+.steps{padding:56px 0}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.02em}
+.sec-head p{color:var(--mut);margin-top:8px;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(34,26,20,.08)}
+.step-n{width:36px;height:36px;border-radius:12px;background:var(--ink);color:#F7F3EC;font-family:'Fraunces',serif;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--mut)}
+
+/* ===== DEMO ===== */
+.demo{padding:64px 0 80px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.demo-copy h2{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.demo-copy h2 em{font-style:italic;color:var(--acc)}
+.demo-copy>p{color:var(--mut);margin:14px 0 22px;font-size:15.5px}
+.feat{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.feat .ic{width:34px;height:34px;border-radius:11px;background:#FBE9E2;color:var(--acc-d);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.feat b{display:block;font-size:14px}
+.feat span{font-size:13px;color:var(--mut)}
+.demo-phone{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 70px rgba(34,26,20,.12)}
+.biz-name{font-family:'Fraunces',serif;font-size:19px;font-weight:700}
+.biz-sub{font-size:12px;color:var(--mut);margin:3px 0 16px}
+.qr-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;width:196px;margin:0 auto;box-shadow:0 6px 18px rgba(34,26,20,.06)}
+.qr-box img{width:100%;display:block;border-radius:10px}
+.qr-cap{font-size:10px;color:var(--mut);margin-top:8px;font-weight:600;text-align:center}
+.stamps{display:flex;justify-content:center;gap:9px;margin:20px 0 6px;flex-wrap:wrap}
+.stamp{width:40px;height:40px;border-radius:50%;border:2.5px dashed var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .25s;background:#fff}
+.stamp.filled{border:2.5px solid var(--honey);background:linear-gradient(135deg,#FBE3B0,#F2B33D);transform:scale(1.08);color:#7a4d00}
+.stamp.pop{animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1.08)}}
+.progress-txt{font-size:12.5px;color:var(--mut);margin-bottom:14px;text-align:center}
+.reward{background:linear-gradient(135deg,#FFF4DC,#FBE3B0);border:1px solid var(--honey);border-radius:14px;padding:13px;margin:0 0 14px;font-size:13px;display:none;text-align:center}
+.reward.on{display:block}
+.reward b{color:#8a5a00}
+.btn-scan{width:100%;padding:15px;border:none;border-radius:14px;background:var(--ink);color:#F7F3EC;font-size:15px;font-weight:700;cursor:pointer;transition:transform .12s;font-family:'Inter',sans-serif}
+.btn-scan:active{transform:scale(.97)}
+.btn-scan:disabled{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.ref-box{margin-top:14px;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:11px;font-size:12px;color:var(--mut);text-align:center}
+.ref-box code{color:var(--acc-d);font-weight:700;font-size:13px}
+
+/* owner view */
+.vtabs{display:flex;gap:8px;margin-bottom:14px}
+.vtab{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-weight:700;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif}
+.vtab.on{background:var(--ink);color:#F7F3EC;border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 8px;text-align:center}
+.stat .n{font-family:'Fraunces',serif;font-size:23px;font-weight:700;color:var(--acc-d)}
+.stat .l{font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.owner-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px}
+.oc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.oc-name{font-weight:700;font-size:14px}
+.oc-meta{font-size:11.5px;color:var(--mut)}
+.oc-bar{height:7px;background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.oc-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--honey));border-radius:5px;transition:width .5s}
+.oc-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:6px}
+.badge-ref{background:#E4F4EC;color:var(--ok);font-size:10px;font-weight:700;padding:2px 8px;border-radius:12px}
+.demo-note{background:#FFF4DC;border:1px solid var(--honey);color:#8a5a00;font-size:11.5px;font-weight:700;text-align:center;padding:8px;border-radius:12px;margin-bottom:18px;letter-spacing:.02em}
+
+/* ===== PRICING ===== */
+.price-sec{padding:0 0 80px}
+.price-card{max-width:560px;margin:0 auto;background:var(--dark);color:#F7F3EC;border-radius:28px;padding:44px 36px;text-align:center;position:relative;overflow:hidden}
+.price-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 50% -60px,rgba(224,93,56,.25),transparent 70%)}
+.price-card>*{position:relative}
+.price-card h2{font-size:30px;font-weight:600;margin-bottom:8px}
+.price-card .price{font-family:'Fraunces',serif;font-size:56px;font-weight:700;color:var(--honey);margin:10px 0 2px}
+.price-card .per{color:#B7A898;font-size:14px;margin-bottom:26px}
+.price-list{display:flex;flex-direction:column;gap:10px;margin-bottom:30px;text-align:left}
+.price-list div{display:flex;gap:10px;align-items:center;font-size:14px;color:#D9CFC2}
+.price-list .ck{color:var(--honey);font-weight:800}
+.btn-wa{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#062b16;font-weight:800;padding:15px 30px;border-radius:99px;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn-wa:hover{transform:translateY(-2px)}
+.price-fine{font-size:12px;color:#8A7B6B;margin-top:14px}
+
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--mut);font-size:12.5px}
+
+@media(max-width:860px){
+  .demo-grid{grid-template-columns:1fr;gap:36px}
+  .grid3{grid-template-columns:1fr}
+  .nav-links a:not(.nav-cta){display:none}
+  .hero{padding:52px 0 40px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">Sellos<em>qr</em></div>
+  <div class="nav-links">
+    <a href="#como">Cómo funciona</a>
+    <a href="#demo">Demo</a>
+    <a href="#precio" class="nav-cta">Quiero el mío</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span> Fidelización digital para negocios de barrio</div>
+  <h1>Tus clientes vuelven.<br><em>Tú lo ves.</em></h1>
+  <p class="sub">Un QR en caja, sellos digitales y un panel con tus clientes frecuentes. Sin apps que instalar, sin papelería, sin complicaciones.</p>
+  <div class="hero-ctas">
+    <a href="#demo" class="btn btn-dark">Probar la demo ↓</a>
+    <a href="#precio" class="btn btn-acc">Ver precio</a>
+  </div>
+  <div class="hero-tags">
+    <span>✓ <b>Sin app</b> para el cliente</span>
+    <span>✓ Listo en <b>días</b>, no semanas</span>
+    <span>✓ Funciona con <b>cualquier QR</b></span>
+  </div>
+  <div class="mini-card">
+    <div class="mini-top"><div><div class="mini-name">Café Aurora</div><div class="mini-sub">Tu tarjeta de sellos digital</div></div></div>
+    <div class="mini-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://fidelizacion-qr-indol.vercel.app" alt="QR de ejemplo"></div>
+    <div class="mini-stamps"><div class="mini-stamp on">★</div><div class="mini-stamp on">★</div><div class="mini-stamp on">★</div><div class="mini-stamp on">★</div><div class="mini-stamp">·</div><div class="mini-stamp">·</div></div>
+    <div class="mini-bar"><i></i></div>
+    <div class="mini-cta">4 de 6 sellos — te falta poco</div>
+  </div>
+</div></header>
+
+<section class="steps" id="como"><div class="wrap">
+  <div class="sec-head">
+    <h2>Así de simple</h2>
+    <p>Funciona para cafés, barberías, pastelerías, gyms — cualquier negocio con clientes que vuelven.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="step-n">1</div><h3>Tu cliente escanea</h3><p>Un QR en tu local, en la bolsa, en tu Instagram. No descarga nada, no se registra.</p></div>
+    <div class="card"><div class="step-n">2</div><h3>Acumula sellos</h3><p>Cada visita suma un sello. Al completar, gana un premio que tú defines.</p></div>
+    <div class="card"><div class="step-n">3</div><h3>Tú ves quién vuelve</h3><p>Panel con clientes frecuentes, referidos y premios canjeados. Datos, no suposiciones.</p></div>
+  </div>
+</div></section>
+
+<section class="demo" id="demo"><div class="wrap">
+  <div class="demo-grid">
+    <div class="demo-copy">
+      <h2>Pruébalo <em>ahora mismo</em></h2>
+      <p>Toca "simular escaneo" como si el cliente hubiera escaneado tu QR en caja. Después cambia a la vista de dueño para ver lo que tú verías.</p>
+      <div class="feat"><div class="ic">◉</div><div><b>Vista cliente</b><span>Lo que ve tu cliente al escanear — sellos, premio y código de referido.</span></div></div>
+      <div class="feat"><div class="ic">▦</div><div><b>Vista dueño</b><span>Tu panel: clientes, sellos emitidos y quién trajo amigos.</span></div></div>
+      <div class="feat"><div class="ic">↺</div><div><b>Se adapta a tu marca</b><span>Colores, logo y premio con el nombre de tu negocio.</span></div></div>
+      <div class="demo-note" style="margin-top:20px">⚠️ DEMO INTERACTIVA — datos de prueba, se reinicia sola</div>
+    </div>
+
+    <div class="demo-phone">
+      <div class="vtabs">
+        <button class="vtab on" id="tabCli" onclick="setView('cli')">Vista cliente</button>
+        <button class="vtab" id="tabDue" onclick="setView('due')">Vista dueño</button>
+      </div>
+
+      <div id="v-cli">
+        <div style="text-align:center">
+          <div class="biz-name">Café Aurora</div>
+          <div class="biz-sub">Escanea el QR para acumular sellos</div>
+        </div>
+        <div class="qr-box"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://fidelizacion-qr-indol.vercel.app" alt="QR"><div class="qr-cap">QR de ejemplo — escanéalo para recargar la demo</div></div>
+        <div class="stamps" id="stamps"></div>
+        <div class="progress-txt" id="progTxt">0 de 6 sellos</div>
+        <div class="reward" id="reward">🎉 <b>¡Premio desbloqueado!</b> Tu café de hoy es gratis. Preséntalo en caja.</div>
+        <button class="btn-scan" id="btnScan" onclick="scan()">Simular escaneo</button>
+        <div class="ref-box">Tu código de referido: <code id="refCode">CARGANDO…</code><br>Compartilo — cada amigo que se una te da <b>+1 sello extra</b></div>
+      </div>
+
+      <div id="v-due" style="display:none">
+        <div class="stats">
+          <div class="stat"><div class="n" id="sCli">0</div><div class="l">Clientes</div></div>
+          <div class="stat"><div class="n" id="sSellos">0</div><div class="l">Sellos emitidos</div></div>
+          <div class="stat"><div class="n" id="nRef">0</div><div class="l">Referidos</div></div>
+        </div>
+        <div id="clients"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="price-sec" id="precio"><div class="wrap">
+  <div class="price-card">
+    <h2>¿Lo quieres para tu negocio?</h2>
+    <p style="color:#B7A898;font-size:14px">Configuración con tu marca + QR + panel de clientes</p>
+    <div class="price">$120</div>
+    <div class="per">USD setup único · luego $10/mes</div>
+    <div class="price-list">
+      <div><span class="ck">✓</span> Tu marca, tus colores, tu premio</div>
+      <div><span class="ck">✓</span> QR listo para imprimir o digital</div>
+      <div><span class="ck">✓</span> Panel con clientes y referidos</div>
+      <div><span class="ck">✓</span> Soporte por WhatsApp</div>
+    </div>
+    <a class="btn-wa" href="https://wa.me/584129086130?text=Hola,%20vi%20SellosQR%20y%20me%20interesa%20para%20mi%20negocio" target="_blank">WhatsApp para empezar →</a>
+    <div class="price-fine">Demo funcional · te lo dejo personalizado en días</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">SellosQR — fidelización digital · hecho para negocios que quieren que la gente vuelva</div></footer>
+
+<div class="toast" id="toast" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ok);color:#fff;font-weight:700;padding:11px 20px;border-radius:12px;font-size:13px;opacity:0;transition:all .3s;z-index:60;pointer-events:none"></div>
+
+<script>
+const LS='sellosqr_demo';
+const TOTAL=6;
+let me=null, clientes=[];
+try{me=JSON.parse(localStorage.getItem(LS+'_me')||'null')}catch(e){}
+try{clientes=JSON.parse(localStorage.getItem(LS+'_cli')||'null')}catch(e){}
+if(!clientes||!clientes.length){
+  clientes=[
+    {n:'María G.',s:5,r:2,ref:true},
+    {n:'Carlos R.',s:3,r:0,ref:false},
+    {n:'Ana P.',s:6,r:4,ref:true},
+    {n:'Luis M.',s:1,r:1,ref:false},
+    {n:'Sofía T.',s:4,r:0,ref:false},
+  ];
+}
+if(!me){
+  const cod='USR-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  me={cod,sellos:0,reward:false};
+}
+function save(){localStorage.setItem(LS+'_me',JSON.stringify(me));localStorage.setItem(LS+'_cli',JSON.stringify(clientes))}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)'},2200)}
+
+function setView(v){
+  document.getElementById('v-cli').style.display=v==='cli'?'block':'none';
+  document.getElementById('v-due').style.display=v==='due'?'block':'none';
+  document.getElementById('tabCli').classList.toggle('on',v==='cli');
+  document.getElementById('tabDue').classList.toggle('on',v==='due');
+  if(v==='due')renderDue();
+}
+function scan(){
+  if(me.sellos>=TOTAL){toast('Ya tienes el premio — vuelve mañana');return}
+  me.sellos++;
+  if(me.sellos>=TOTAL)me.reward=true;
+  save();renderCli();
+  toast(me.sellos>=TOTAL?'🎉 ¡Premio desbloqueado!':'+1 sello ⭐');
+}
+function renderCli(){
+  const st=document.getElementById('stamps');
+  st.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const d=document.createElement('div');
+    d.className='stamp'+(i<me.sellos?' filled':'');
+    if(i<me.sellos){d.textContent='★';d.classList.add('pop')}
+    st.appendChild(d);
+  }
+  document.getElementById('progTxt').textContent=`${Math.min(me.sellos,TOTAL)} de ${TOTAL} sellos`;
+  document.getElementById('reward').classList.toggle('on',me.reward);
+  document.getElementById('btnScan').disabled=me.reward;
+  document.getElementById('btnScan').textContent=me.reward?'✅ Premio activo':'Simular escaneo';
+  document.getElementById('refCode').textContent=me.cod;
+}
+function renderDue(){
+  const totSellos=clientes.reduce((a,c)=>a+c.s,0)+me.sellos;
+  const totRef=clientes.reduce((a,c)=>a+c.r,0);
+  document.getElementById('sCli').textContent=clientes.length+1;
+  document.getElementById('sSellos').textContent=totSellos;
+  document.getElementById('nRef').textContent=totRef;
+  document.getElementById('clients').innerHTML=clientes.map(c=>{
+    const pct=Math.min(100,Math.round(c.s/TOTAL*100));
+    return `<div class="owner-card">
+      <div class="oc-top"><div><div class="oc-name">${c.n}</div><div class="oc-meta">${c.s}/${TOTAL} sellos ${c.ref?'· <span class="badge-ref">referidos ✓</span>':''}</div></div></div>
+      <div class="oc-bar"><div class="oc-fill" style="width:${pct}%"></div></div>
+      <div class="oc-foot"><span>${c.r} amigos traídos</span><span>${c.s>=TOTAL?'🎁 premio canjeado':'acumulando'}</span></div>
+    </div>`;
+  }).join('');
+}
+function resetDemo(){localStorage.removeItem(LS+'_me');localStorage.removeItem(LS+'_cli');location.reload()}
+renderCli();
+</script>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

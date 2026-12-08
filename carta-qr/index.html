@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CartaQR — Carta digital para tu negocio</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F3EC; --card:#FFFFFF; --ink:#221A14; --mut:#8A7B6B;
+  --acc:#E05D38; --acc-d:#C24A28; --honey:#F2B33D; --line:#EAE1D3;
+  --ok:#2F9E6E; --dark:#191310;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Fraunces',serif;font-size:23px;font-weight:700;letter-spacing:-.02em}
+.logo em{font-style:normal;color:var(--acc)}
+.nav-links{display:flex;gap:22px;align-items:center}
+.nav-links a{color:var(--mut);text-decoration:none;font-size:13.5px;font-weight:600}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:#F7F3EC!important;padding:9px 16px;border-radius:99px}
+.nav-cta:hover{background:var(--acc)!important}
+
+.hero{padding:76px 0 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -80px,rgba(224,93,56,.10),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--acc-d);letter-spacing:.03em;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:600;letter-spacing:-.025em;line-height:1.04;max-width:760px;margin:0 auto}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero p.sub{max-width:520px;margin:20px auto 30px;color:var(--mut);font-size:16.5px}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:14.5px;text-decoration:none;border:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-dark{background:var(--ink);color:#F7F3EC}
+.btn-acc{background:var(--acc);color:#fff}
+.hero-tags{display:flex;gap:18px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.hero-tags span{font-size:12.5px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}
+.hero-tags b{color:var(--ink)}
+.mini-card{max-width:340px;margin:44px auto 0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(34,26,20,.10);text-align:left}
+.mini-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mini-name{font-family:'Fraunces',serif;font-weight:700;font-size:16px}
+.mini-sub{font-size:11px;color:var(--mut)}
+.mini-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.mini-row:last-of-type{border-bottom:none}
+.mini-row .dots{flex:1;border-bottom:1px dotted #CBBFAE;margin:0 8px}
+.mini-row .pr{font-weight:700}
+.mini-cta{background:var(--ink);color:#F7F3EC;text-align:center;border-radius:12px;padding:10px;font-size:12.5px;font-weight:700;margin-top:10px}
+
+.steps{padding:56px 0}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head h2{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.02em}
+.sec-head p{color:var(--mut);margin-top:8px;font-size:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(34,26,20,.08)}
+.step-n{width:36px;height:36px;border-radius:12px;background:var(--ink);color:#F7F3EC;font-family:'Fraunces',serif;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--mut)}
+
+.demo{padding:64px 0 80px}
+.demo-head{text-align:center;margin-bottom:36px}
+.demo-head h2{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em}
+.demo-head h2 em{font-style:italic;color:var(--acc)}
+.demo-head p{color:var(--mut);margin-top:10px;font-size:15px}
+.menu-card{max-width:430px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(34,26,20,.12)}
+.menu-head{background:linear-gradient(135deg,#2A1E17,#191310);color:#F7F3EC;padding:30px 26px 24px;text-align:center;position:relative}
+.menu-head .mh-name{font-family:'Fraunces',serif;font-size:26px;font-weight:700}
+.menu-head .mh-sub{font-size:12px;color:#C9BBAA;margin-top:4px}
+.menu-head .mh-hours{display:inline-block;margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:5px 14px;font-size:11.5px;color:#E8DCCB}
+.cat-nav{display:flex;gap:7px;padding:14px 16px 0;overflow-x:auto;position:sticky;top:0;background:var(--card);z-index:5}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-btn{flex-shrink:0;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font-size:12.5px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:all .2s}
+.cat-btn.on{background:var(--ink);color:#F7F3EC;border-color:var(--ink)}
+.cat-btn:hover:not(.on){border-color:var(--acc);color:var(--acc-d)}
+.menu-body{padding:8px 18px 20px}
+.cat-title{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin:18px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.item{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:center}
+.item:last-child{border-bottom:none}
+.item-thumb{width:52px;height:52px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px}
+.t1{background:linear-gradient(135deg,#FBE3B0,#F2D9A8)}
+.t2{background:linear-gradient(135deg,#F6CDBE,#EAB4A4)}
+.t3{background:linear-gradient(135deg,#DCE8D5,#C2D9C0)}
+.t4{background:linear-gradient(135deg,#E3D7F5,#CDBEE8)}
+.item-info{flex:1;min-width:0}
+.item-name{font-weight:700;font-size:14px}
+.item-desc{font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.item-pr{font-weight:800;font-size:14.5px;color:var(--acc-d);white-space:nowrap}
+.order-bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;align-items:center}
+.order-count{font-size:12.5px;color:var(--mut);font-weight:600;white-space:nowrap}
+.order-count b{color:var(--ink)}
+.btn-order{flex:1;background:#25D366;color:#062b16;border:none;border-radius:12px;padding:13px;font-weight:800;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .12s}
+.btn-order:active{transform:scale(.98)}
+.demo-note{background:#FFF4DC;border:1px solid var(--honey);color:#8a5a00;font-size:11.5px;font-weight:700;text-align:center;padding:8px;border-radius:12px;margin-bottom:18px;letter-spacing:.02em}
+
+.price-sec{padding:0 0 80px}
+.price-card{max-width:560px;margin:0 auto;background:var(--dark);color:#F7F3EC;border-radius:28px;padding:44px 36px;text-align:center;position:relative;overflow:hidden}
+.price-card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 50% -60px,rgba(224,93,56,.25),transparent 70%)}
+.price-card>*{position:relative}
+.price-card h2{font-size:30px;font-weight:600;margin-bottom:8px}
+.price-card .price{font-family:'Fraunces',serif;font-size:56px;font-weight:700;color:var(--honey);margin:10px 0 2px}
+.price-card .per{color:#B7A898;font-size:14px;margin-bottom:26px}
+.price-list{display:flex;flex-direction:column;gap:10px;margin-bottom:30px;text-align:left}
+.price-list div{display:flex;gap:10px;align-items:center;font-size:14px;color:#D9CFC2}
+.price-list .ck{color:var(--honey);font-weight:800}
+.btn-wa{display:inline-flex;align-items:center;gap:9px;background:#25D366;color:#062b16;font-weight:800;padding:15px 30px;border-radius:99px;text-decoration:none;font-size:15px;transition:transform .15s}
+.btn-wa:hover{transform:translateY(-2px)}
+.price-fine{font-size:12px;color:#8A7B6B;margin-top:14px}
+
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--mut);font-size:12.5px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}.nav-links a:not(.nav-cta){display:none}.hero{padding:52px 0 40px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">Carta<em>qr</em></div>
+  <div class="nav-links">
+    <a href="#como">Cómo funciona</a>
+    <a href="#demo">Demo</a>
+    <a href="#precio" class="nav-cta">Quiero el mío</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block"></span> Carta digital para negocios</div>
+  <h1>Tu menú, siempre<br><em>al día y a la mano.</em></h1>
+  <p class="sub">Un QR que abre tu carta digital: fotos, precios, categorías y botón directo a WhatsApp para pedidos. Sin apps, sin PDFs que nadie actualiza.</p>
+  <div class="hero-ctas">
+    <a href="#demo" class="btn btn-dark">Ver la demo ↓</a>
+    <a href="#precio" class="btn btn-acc">Ver precio</a>
+  </div>
+  <div class="hero-tags">
+    <span>✓ Sin app para el cliente</span>
+    <span>✓ Actualizas precios <b>cuando quieras</b></span>
+    <span>✓ Pedidos directo a <b>tu WhatsApp</b></span>
+  </div>
+  <div class="mini-card">
+    <div class="mini-top"><div><div class="mini-name">Café Aurora</div><div class="mini-sub">Carta digital</div></div></div>
+    <div class="mini-row"><span>Café de especialidad</span><span class="dots"></span><span class="pr">$4</span></div>
+    <div class="mini-row"><span>Cold brew</span><span class="dots"></span><span class="pr">$5</span></div>
+    <div class="mini-row"><span>Brunch del día</span><span class="dots"></span><span class="pr">$8</span></div>
+    <div class="mini-row"><span>Postre del día</span><span class="dots"></span><span class="pr">$4</span></div>
+    <div class="mini-cta">Escanea el QR en mesa → carta completa</div>
+  </div>
+</div></header>
+
+<section class="steps" id="como"><div class="wrap">
+  <div class="sec-head">
+    <h2>Así de simple</h2>
+    <p>Para restaurantes, cafés, bares, food trucks — cualquier negocio con carta.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="step-n">1</div><h3>Imprimes un QR</h3><p>En mesa, barra, bolsa o tu Instagram. Tu cliente escanea y ya está.</p></div>
+    <div class="card"><div class="step-n">2</div><h3>Ve tu carta digital</h3><p>Fotos, precios, descripciones — siempre actualizada, sin PDFs ni hojas impresas.</p></div>
+    <div class="card"><div class="step-n">3</div><h3>Pide por WhatsApp</h3><p>Botón directo que abre el chat contigo con el pedido listo para enviar.</p></div>
+  </div>
+</div></section>
+
+<section class="demo" id="demo"><div class="wrap">
+  <div class="demo-head">
+    <h2>Así se vería <em>la tuya</em></h2>
+    <p>Toca las categorías, mira los items y prueba el botón de pedido — todo funciona.</p>
+  </div>
+  <div class="demo-note">⚠️ DEMO INTERACTIVA — carta de ejemplo, se adapta a tu marca</div>
+
+  <div class="menu-card">
+    <div class="menu-head">
+      <div class="mh-name">Café Aurora</div>
+      <div class="mh-sub">Café de especialidad · Brunch</div>
+      <div class="mh-hours">Abierto hoy · 8:00 — 19:00</div>
+    </div>
+    <div class="cat-nav" id="catNav">
+      <button class="cat-btn on" data-cat="cafes">Cafés</button>
+      <button class="cat-btn" data-cat="bebidas">Bebidas</button>
+      <button class="cat-btn" data-cat="brunch">Brunch</button>
+      <button class="cat-btn" data-cat="postres">Postres</button>
+    </div>
+    <div class="menu-body" id="menuBody"></div>
+    <div class="order-bar">
+      <div class="order-count"><b id="orderN">0</b> items</div>
+      <button class="btn-order" id="btnOrder">Pedir por WhatsApp</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="price-sec" id="precio"><div class="wrap">
+  <div class="price-card">
+    <h2>¿La quieres para tu negocio?</h2>
+    <p style="color:#B7A898;font-size:14px">Carta digital con tu marca + QR + pedidos por WhatsApp</p>
+    <div class="price">$60</div>
+    <div class="per">USD setup único</div>
+    <div class="price-list">
+      <div><span class="ck">✓</span> Tu carta con tu marca y colores</div>
+      <div><span class="ck">✓</span> QR listo para imprimir o digital</div>
+      <div><span class="ck">✓</span> Botón de pedido directo a tu WhatsApp</div>
+      <div><span class="ck">✓</span> Cambios de precios cuando quieras</div>
+      <div><span class="ck">✓</span> Soporte por WhatsApp</div>
+    </div>
+    <a class="btn-wa" href="https://wa.me/584129086130?text=Hola,%20vi%20CartaQR%20y%20me%20interesa%20para%20mi%20negocio" target="_blank">WhatsApp para empezar →</a>
+    <div class="price-fine">¿También quieres fidelización con sellos? Tenemos SellosQR — se complementan perfecto</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">CartaQR — tu carta digital, siempre al día · hecho para negocios que quieren verse profesionales</div></footer>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+
+<script>
+const MENU={
+  cafes:[
+    {n:'Café de especialidad',d:'Filtrado V60, tueste medio',p:4,e:'☕',t:'t1'},
+    {n:'Espresso / Cortado',d:'Doble shot, origen del día',p:2.5,e:'☕',t:'t1'},
+    {n:'Capuchino',d:'Espuma sedosa de leche',p:3.5,e:'☕',t:'t2'},
+    {n:'Flat white',d:'Doble ristretto, microespuma',p:4,e:'☕',t:'t2'},
+    {n:'Cold brew',d:'18h de extracción en frío',p:5,e:'🧊',t:'t3'},
+    {n:'Café en grano 250g',d:'Origen trazable, para llevar',p:9,e:'🫘',t:'t4'},
+  ],
+  bebidas:[
+    {n:'Jugo natural',d:'Fruta del día, sin azúcar añadida',p:4,e:'🧃',t:'t2'},
+    {n:'Limonada con albahaca',d:'Refrescante, hierbabuena local',p:4,e:'🍋',t:'t3'},
+    {n:'Té chai latte',d:'Especias tostadas y leche',p:4,e:'🍵',t:'t4'},
+    {n:'Agua mineral',d:'Con o sin gas',p:1.5,e:'💧',t:'t1'},
+  ],
+  brunch:[
+    {n:'Tostada de aguacate',d:'Sourdough, huevo pochado, dukkah',p:8,e:'🥑',t:'t3'},
+    {n:'Bowl de yogurt',d:'Granola, berries, miel',p:7,e:'🥣',t:'t1'},
+    {n:'Sandwich de la casa',d:'Pan artesanal, pollo, pesto',p:9,e:'🥪',t:'t2'},
+    {n:'Huevos rancheros',d:'Salsa macha, frijoles, tortilla',p:8,e:'🍳',t:'t2'},
+  ],
+  postres:[
+    {n:'Cheesecake del día',d:'Base de galleta, coulis de frutos rojos',p:4,e:'🍰',t:'t4'},
+    {n:'Brownie con helado',d:'Chocolate 70%, helado de vainilla',p:5,e:'🍫',t:'t2'},
+    {n:'Carrot cake',d:'Receta de la casa, frosting de queso',p:4.5,e:'🥕',t:'t1'},
+  ],
+};
+let cart=0;
+document.querySelectorAll('.cat-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    render(b.dataset.cat);
+  });
+});
+function render(cat){
+  const body=document.getElementById('menuBody');
+  const titles={cafes:'Cafés',bebidas:'Bebidas',brunch:'Brunch',postres:'Postres'};
+  body.innerHTML=`<div class="cat-title">${titles[cat]}</div>`+MENU[cat].map(it=>`
+    <div class="item">
+      <div class="item-thumb ${it.t}">${it.e}</div>
+      <div class="item-info"><div class="item-name">${it.n}</div><div class="item-desc">${it.d}</div></div>
+      <div class="item-pr">$${it.p}</div>
+    </div>`).join('');
+}
+render('cafes');
+document.getElementById('btnOrder').addEventListener('click',()=>{
+  const msg=encodeURIComponent('Hola, vi su carta digital y quiero hacer un pedido');
+  window.open('https://wa.me/584129086130?text='+msg,'_blank');
+});
+</script>
+</body>
+</html>

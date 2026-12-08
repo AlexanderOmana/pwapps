@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mi CRM — Alexander Omaña</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#0a1628; --card:#11233d; --card2:#16304f; --line:#24406b;
+  --txt:#eaf1fb; --mut:#8fa3c4; --acc:#38bdf8; --acc2:#60a5fa;
+  --warn:#fbbf24; --bad:#f87171; --ok:#34d399;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI',Roboto,Inter,sans-serif;font-size:15px;line-height:1.45;padding-bottom:96px}
+h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:12.5px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#0a1628 85%,transparent);padding:14px 16px 8px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:11.5px;color:var(--mut)}
+.stat b{color:var(--txt);font-size:15px;display:block}
+nav.tabs{display:flex;gap:6px;padding:10px 16px 6px;overflow-x:auto;position:sticky;top:0;z-index:18;background:var(--bg)}
+.tab{flex:0 0 auto;padding:8px 13px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:12.5px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--acc);color:#082f49;border-color:var(--acc)}
+.tab .n{opacity:.65;font-weight:600}
+.tab.arch.on{background:#334155;color:#f1f5f9;border-color:#334155}
+.filters{display:flex;gap:8px;padding:2px 16px 10px;overflow-x:auto}
+.fchip{flex:0 0 auto;padding:5px 10px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--mut);font-size:11.5px;cursor:pointer}
+.fchip.on{color:var(--acc);border-color:var(--acc)}
+.list{padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;transition:transform .12s}
+.card:active{transform:scale(.985)}
+.card.urg{border-color:#5a2b3a}
+.card.warm{border-color:#4a3d1f}
+.card.ok{border-color:#1f4d5e}
+.card.arch{opacity:.6}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:700;font-size:15px}
+.city{color:var(--mut);font-size:12px;margin-top:1px}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.badge{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:20px}
+.b-nuevo{background:#1e293b;color:#94a3b8}.b-contactado{background:#1e3a5f;color:#7dd3fc}
+.b-respondio{background:#3b2f0b;color:#fde68a}.b-demo{background:#2e1065;color:#d8b4fe}
+.b-propuesta{background:#0c3b4f;color:#67e8f9}.b-cerrado{background:#134e4a;color:#5eead4}
+.b-frio{background:#3f1d2e;color:#f0abfc}.b-perdido{background:#1f1f1f;color:#a3a3a3}
+.b-sinresp{background:#292524;color:#d6d3d1}
+.tag{font-size:10px;color:var(--mut);background:var(--card2);border-radius:6px;padding:2px 6px}
+.days{font-size:11px;font-weight:800;white-space:nowrap}
+.d-urg{color:var(--bad)}.d-mid{color:var(--warn)}.d-ok{color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:56px 20px;font-size:14px}
+.sec-h{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.09em;padding:14px 16px 2px}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(4,10,24,.72);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:#0d1a30;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:20px 20px 0 0;border:1px solid var(--line);padding:18px 18px 42px;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.x{background:var(--card2);border:none;color:var(--mut);width:34px;height:34px;border-radius:10px;font-size:17px;cursor:pointer;flex:0 0 auto}
+.p-name{font-size:19px;font-weight:800}
+.p-meta{color:var(--mut);font-size:12.5px;margin:4px 0 12px}
+.p-res{background:var(--card2);border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:10px 12px;font-size:13px;color:#c6d6ef;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.field input,.field textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:14px;font-family:inherit}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.chan{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{flex:1;min-width:110px;text-align:center;padding:12px;border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:none}
+.btn-wa{background:#25d366;color:#052e16}
+.btn-tel{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.btn-save{background:var(--acc);color:#082f49;width:100%;margin-top:14px;padding:13px;font-size:15px}
+.etapa-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.etapa-btn{flex:1;min-width:64px;padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-size:10.5px;font-weight:700;cursor:pointer;text-align:center}
+.etapa-btn.on{background:var(--acc);color:#082f49;border-color:var(--acc)}
+footer.sync{position:fixed;bottom:0;left:0;right:0;background:#0b1930;border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 16px;z-index:30}
+.fbtn{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:9px;font-size:12px;font-weight:600;cursor:pointer}
+.fbtn:active{background:var(--line)}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mi CRM</h1>
+  <div class="sub" id="genInfo">cargando…</div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs" id="tabs"></nav>
+<div class="filters" id="filters"></div>
+<main id="main"></main>
+
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+
+<footer class="sync">
+  <button class="fbtn" onclick="syncData()">↻ Actualizar</button>
+  <button class="fbtn" onclick="exportState()">⬇ Exportar</button>
+  <button class="fbtn" onclick="document.getElementById('imp').click()">⬆ Importar</button>
+  <input type="file" id="imp" accept=".json" hidden>
+</footer>
+
+<script src="data.js"></script>
+<script>
+/* ================= ESTADO ================= */
+const LS_KEY='crm_state_v2';
+const ETAPAS=['respondio','demo','propuesta','contactado','frio','perdido','cerrado'];
+const ETIQUETA={nuevo:'Nuevo',contactado:'Contactado',respondio:'Respondió',demo:'Demo',propuesta:'Propuesta',cerrado:'Cerrado',frio:'Frío',perdido:'Perdido',sinresp:'Sin respuesta'};
+const STALE_DAYS=7;
+let state={}; try{state=JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){state={}}
+// Estado semilla: prospectos con situación ya conocida (solo si no hay state guardado)
+if(!localStorage.getItem(LS_KEY)){
+  state={
+    'bunker-second-hand':{etapa:'respondio',ultimo_contacto:'2026-11-16',proximo_paso:'esperar respuesta al email — pivot Shopify',notas:'Respondió por email. Ya tienen Shopify (bunkerbcn.com). Se pivoteó a optimización/mejoras. Esperando reply.'},
+    'country-barber-shop':{etapa:'contactado',ultimo_contacto:'2026-11-19',proximo_paso:'',notas:'Respondió interesado. Demo LIVE: https://stellar-tarsier-209290.netlify.app — propuesta enviada, sin respuesta desde entonces. Máximo 1 follow-up más.'}
+  };
+  save();
+}
+let view='hoy', filtroVert='todas';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st=p=>state[p.slug]||{};
+function save(){localStorage.setItem(LS_KEY,JSON.stringify(state))}
+function hoy(){return new Date().toISOString().slice(0,10)}
+function diasDesde(fecha){if(!fecha)return 999;const d=(Date.now()-new Date(fecha).getTime())/864e5;return Math.floor(d)}
+function waLink(num){const d=String(num||'').replace(/\D/g,'');return d?`https://wa.me/${d}`:''}
+function telLink(num){const d=String(num||'').replace(/\D/g,'');return d?`tel:+${d}`:''}
+
+function etapaEfectiva(p){
+  const s=st(p), e=s.etapa||'nuevo';
+  if(e==='nuevo'||e==='contactado'){
+    const last=s.ultimo_contacto||p.fecha||'';
+    if(diasDesde(last)>=STALE_DAYS) return 'sinresp';
+  }
+  return e;
+}
+function esActivo(p){const e=etapaEfectiva(p);return !['cerrado','perdido','frio','sinresp'].includes(e)}
+
+/* ================= RENDER ================= */
+function renderStats(){
+  const ps=CRM_DATA.prospectos;
+  const hoyN=ps.filter(p=>{
+    const e=etapaEfectiva(p);
+    if(['cerrado','perdido','frio','sinresp'].includes(e))return false;
+    return diasDesde(st(p).ultimo_contacto||p.fecha||'')>=3;
+  }).length;
+  const cerr=ps.filter(p=>etapaEfectiva(p)==='cerrado').length;
+  const arch=ps.filter(p=>!esActivo(p)&&etapaEfectiva(p)!=='cerrado').length;
+  $('#stats').innerHTML=
+    `<div class="stat"><b>${hoyN}</b>para hoy</div>
+     <div class="stat"><b>${ps.filter(esActivo).length}</b>activos</div>
+     <div class="stat"><b>${arch}</b>en archivo</div>
+     <div class="stat"><b>${cerr}</b>cerrados</div>`;
+  $('#genInfo').textContent=`${CRM_DATA.total} prospectos · datos del ${CRM_DATA.generado}`;
+}
+
+function renderTabs(){
+  const ps=CRM_DATA.prospectos;
+  const c={hoy:0,activos:0,archivo:0,cerrados:0};
+  ps.forEach(p=>{
+    const e=etapaEfectiva(p);
+    if(e==='cerrado')c.cerrados++;
+    else if(['perdido','frio','sinresp'].includes(e))c.archivo++;
+    else{c.activos++;const d=st(p).ultimo_contacto||p.fecha||'';if(diasDesde(d)>=3)c.hoy++}
+  });
+  const tabs=[
+    ['hoy','🔥 Hoy',c.hoy,''],
+    ['activos','📊 Activos',c.activos,''],
+    ['archivo','📁 Sin respuesta',c.archivo,'arch'],
+    ['cerrados','✅ Cerrados',c.cerrados,''],
+  ];
+  $('#tabs').innerHTML=tabs.map(([k,l,n,cls])=>`<button class="tab ${cls} ${view===k?'on':''}" onclick="setView('${k}')">${l} <span class="n">${n}</span></button>`).join('');
+}
+
+function renderFilters(){
+  if(view==='archivo'||view==='cerrados'){ $('#filters').innerHTML=''; return }
+  const verts=['todas',...new Set(CRM_DATA.prospectos.map(p=>p.vertical))].sort();
+  $('#filters').innerHTML=verts.map(v=>`<button class="fchip ${filtroVert===v?'on':''}" onclick="setVert('${v}')">${v==='todas'?'Todas':v}</button>`).join('');
+}
+
+function cardHTML(p){
+  const s=st(p), e=etapaEfectiva(p);
+  const last=s.ultimo_contacto||p.fecha||'';
+  const d=last?diasDesde(last):999;
+  const dcls=d>=7?'d-urg':d>=3?'d-mid':'d-ok';
+  const heat=['frio','perdido','sinresp','cerrado'].includes(e)?'':d>=7?'urg':d>=3?'warm':'ok';
+  const archCls=['frio','perdido','sinresp','cerrado'].includes(e)?'arch':'';
+  return `<div class="card ${heat} ${archCls}" onclick="openP('${p.slug}')">
+    <div class="card-top">
+      <div><div class="name">${esc(p.nombre)}</div>
+      <div class="city">${esc(p.ciudad||'—')} · ${esc(p.vertical)}</div></div>
+      <div class="days ${dcls}">${d>=999?'—':d===0?'hoy':d+'d'}</div>
+    </div>
+    <div class="badges">
+      <span class="badge b-${e==='sinresp'?'sinresp':e}">${ETIQUETA[e]||e}</span>
+      ${p.tiene_demo?'<span class="tag">demo✓</span>':''}
+      ${p.sin_web?'<span class="tag">sin web</span>':''}
+      ${s.proximo_paso?`<span class="tag">→ ${esc(s.proximo_paso.slice(0,30))}</span>`:''}
+    </div>
+  </div>`;
+}
+
+function renderList(){
+  let ps=CRM_DATA.prospectos;
+  if(filtroVert!=='todas') ps=ps.filter(p=>p.vertical===filtroVert);
+  const key=p=>st(p).ultimo_contacto||p.fecha||'0000';
+
+  if(view==='activos'){
+    const groups={};
+    ps.filter(esActivo).forEach(p=>{const e=etapaEfectiva(p);(groups[e]=groups[e]||[]).push(p)});
+    let html='';
+    ['respondio','demo','propuesta','contactado','nuevo'].forEach(e=>{
+      const arr=(groups[e]||[]).sort((a,b)=>key(a).localeCompare(key(b)));
+      if(!arr.length)return;
+      html+=`<div class="sec-h">${ETIQUETA[e]} · ${arr.length}</div>`+arr.map(cardHTML).join('');
+    });
+    $('#main').innerHTML=html||'<div class="empty">Sin activos 🎉</div>';
+    return;
+  }
+  if(view==='archivo'){
+    ps=ps.filter(p=>!esActivo(p)&&etapaEfectiva(p)!=='cerrado')
+      .sort((a,b)=>diasDesde(key(b))-diasDesde(key(a)));
+    const sinResp=ps.filter(p=>etapaEfectiva(p)==='sinresp');
+    const otros=ps.filter(p=>etapaEfectiva(p)!=='sinresp');
+    let html=`<div class="sec-h">⚠️ Sin respuesta (7+ días) · ${sinResp.length}</div>`;
+    html+=sinResp.length?sinResp.map(cardHTML).join(''):'<div class="empty" style="padding:20px">Ninguno — buen trabajo 👍</div>';
+    if(otros.length) html+=`<div class="sec-h">Archivados manual · ${otros.length}</div>`+otros.map(cardHTML).join('');
+    $('#main').innerHTML=html;
+    return;
+  }
+  if(view==='hoy'){
+    ps=ps.filter(p=>esActivo(p)&&diasDesde(key(p))>=3)
+      .sort((a,b)=>diasDesde(key(b))-diasDesde(key(a)));
+  }else if(view==='cerrados'){
+    ps=ps.filter(p=>etapaEfectiva(p)==='cerrado').sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  }
+  $('#main').innerHTML=ps.length?ps.map(cardHTML).join(''):'<div class="empty">Nada aquí</div>';
+}
+
+function render(){renderStats();renderTabs();renderFilters();renderList()}
+function setView(v){view=v;render()}
+function setVert(v){filtroVert=v;render()}
+
+/* ================= DETALLE ================= */
+function openP(slug){
+  const p=CRM_DATA.prospectos.find(x=>x.slug===slug);if(!p)return;
+  const s=st(p), e=etapaEfectiva(p);
+  const realEtapa=s.etapa||'nuevo';
+  $('#panel').innerHTML=`
+    <div class="p-head"><div><div class="p-name">${esc(p.nombre)}</div>
+    <div class="p-meta">${esc(p.ciudad||'')}${p.rating?' · ★ '+esc(p.rating):''}${p.sin_web?' · sin web':''} · ${ETIQUETA[e]||e}</div></div>
+    <button class="x" onclick="closeP()">✕</button></div>
+    ${p.resumen?`<div class="p-res">${esc(p.resumen)}</div>`:''}
+    <div id="p-proy"></div>
+    <div class="etapa-row">${['respondio','demo','propuesta','contactado','frio','perdido','cerrado'].map(x=>`<button class="etapa-btn ${realEtapa===x?'on':''}" onclick="setEtapa('${slug}','${x}')">${ETIQUETA[x]}</button>`).join('')}</div>
+    <div class="field"><label>WhatsApp / teléfono</label><input id="f_wa" value="${esc(s.whatsapp||p.whatsapp||'')}" placeholder="+57 300 000 0000"></div>
+    <div class="field"><label>Instagram</label><input id="f_ig" value="${esc(s.instagram||p.instagram||'')}" placeholder="@usuario"></div>
+    <div class="field"><label>Último contacto</label><input type="date" id="f_fecha" value="${s.ultimo_contacto||hoy()}"></div>
+    <div class="field"><label>Próximo paso</label><input id="f_prox" value="${esc(s.proximo_paso||'')}" placeholder="ej: enviar demo, llamar, follow-up"></div>
+    <div class="field"><label>Notas</label><textarea id="f_notas" placeholder="qué hablaron, objeciones, detalles…">${esc(s.notas||'')}</textarea></div>
+    <div class="chan">
+      ${(s.whatsapp||p.whatsapp)?`<a class="btn btn-wa" href="${waLink(s.whatsapp||p.whatsapp)}" target="_blank">📱 WhatsApp</a>
+      <a class="btn btn-tel" href="${telLink(s.whatsapp||p.whatsapp)}">📞 Llamar</a>`:''}
+      ${(s.instagram||p.instagram)?`<a class="btn btn-ig" href="https://instagram.com/${esc((s.instagram||p.instagram).replace('@',''))}" target="_blank">📸 IG</a>`:''}
+    </div>
+    <button class="btn-save" onclick="saveP('${slug}')">Guardar</button>`;
+  $('#sheet').classList.add('on');
+  // presupuesto vinculado (desde API de Tarifas)
+  fetch('https://melodious-naiad-0be505.netlify.app/api/presupuestos').then(r=>r.json()).then(d=>{
+    const ps=(d.presupuestos||[]).filter(x=>x.prospecto===slug);
+    const el=document.getElementById('p-proy');if(!el)return;
+    if(ps.length){
+      const p=ps[0];
+      el.innerHTML=`<div class="p-res" style="border-left-color:var(--warn)">💼 <b>Presupuesto:</b> ${esc(p.titulo)} — ${p.horas||0}h × $${p.tarifa_hora||0} = <b>$${p.total}</b> · ${p.estado.toUpperCase()}</div>`;
+    }
+  }).catch(()=>{});
+}
+function closeP(){$('#sheet').classList.remove('on');render()}
+function setEtapa(slug,et){if(!state[slug])state[slug]={};state[slug].etapa=et;save();closeP()}
+function saveP(slug){
+  if(!state[slug])state[slug]={};const s=state[slug];
+  s.ultimo_contacto=$('#f_fecha').value;s.proximo_paso=$('#f_prox').value;s.notas=$('#f_notas').value;
+  s.whatsapp=$('#f_wa').value.trim();s.instagram=$('#f_ig').value.trim();
+  if(!s.etapa)s.etapa='contactado';
+  save();closeP();
+}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeP()});
+
+/* ================= SYNC / EXPORT ================= */
+function syncData(){location.reload()}
+function exportState(){
+  const data={exportado:hoy(),generado:CRM_DATA.generado,state,total:CRM_DATA.total};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
+  a.download='crm-backup-'+hoy()+'.json';a.click();
+}
+document.getElementById('imp').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(d.state){state=d.state;save();render();alert('✓ Estado importado')}else alert('Archivo no válido')}catch(err){alert('Error: '+err.message)}};
+  r.readAsText(f);e.target.value='';
+});
+
+render();
+</script>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>

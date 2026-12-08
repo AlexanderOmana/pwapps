@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Calculadora de Tarifas — Alexander</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{
+  --bg:#0a1628; --card:#11233d; --card2:#16304f; --line:#24406b;
+  --txt:#eaf1fb; --mut:#8fa3c4; --acc:#38bdf8; --ok:#34d399; --warn:#fbbf24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI',Roboto,Inter,sans-serif;font-size:15px;padding-bottom:40px}
+header{padding:20px 16px 8px}
+h1{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.inputs{margin:14px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:13px}
+.fld label{display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.fld .row{display:flex;gap:8px;align-items:center}
+.fld input[type=range]{flex:1;accent-color:var(--acc);height:26px}
+.fld input[type=number]{width:110px;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+.fld input:focus{outline:2px solid var(--acc);border-color:transparent}
+.val{font-size:13px;font-weight:800;color:var(--acc);min-width:74px;text-align:right}
+.result{margin:14px 16px 0;background:linear-gradient(135deg,#0d2b4d,#0f2f5e);border:1px solid #1e4978;border-radius:18px;padding:18px;text-align:center}
+.r-label{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.r-num{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:4px 0;color:var(--acc)}
+.r-sub{font-size:12.5px;color:var(--mut)}
+.packages{margin:14px 16px 0;display:flex;flex-direction:column;gap:9px}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pkg-info .pn{font-weight:700;font-size:14px}
+.pkg-info .ph{font-size:11.5px;color:var(--mut);margin-top:2px}
+.pkg-price{font-size:17px;font-weight:800;color:var(--ok);white-space:nowrap}
+.pkg-price small{display:block;font-size:10px;color:var(--mut);font-weight:600;text-align:right}
+.note{margin:16px;font-size:12px;color:var(--mut);line-height:1.6;padding:0 4px}
+.note b{color:var(--txt)}
+/* ===== TABS ===== */
+.tabs{display:flex;gap:8px;padding:14px 16px 0}
+.tab{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:700;font-size:13px;cursor:pointer;text-align:center}
+.tab.on{background:var(--acc);color:#082f49;border-color:var(--acc)}
+/* ===== PRESUPUESTOS ===== */
+.pform{margin:14px 16px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pform input,.pform select,.pform textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:11px;padding:11px 12px;font-size:14px;font-family:inherit}
+.pform input:focus,.pform select:focus,.pform textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.pform label{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;display:block;margin-bottom:4px}
+.pform .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btn-save-p{background:var(--ok);color:#052e16;border:none;border-radius:12px;padding:13px;font-size:15px;font-weight:800;cursor:pointer}
+.btn-save-p:disabled{opacity:.5}
+.plist{margin:14px 16px 0;display:flex;flex-direction:column;gap:9px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.p-cli{font-weight:800;font-size:14.5px}
+.p-tit{font-size:12px;color:var(--mut);margin-top:2px}
+.p-estado{font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;white-space:nowrap;cursor:pointer;border:none}
+.pe-cotizado{background:#1e3a5f;color:#7dd3fc}.pe-curso{background:#3b2f0b;color:#fde68a}
+.pe-completado{background:#134e4a;color:#5eead4}.pe-pagado{background:#14532d;color:#86efac}.pe-perdido{background:#3f1d1d;color:#fca5a5}
+.p-nums{display:flex;gap:12px;margin-top:9px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.p-nums b{color:var(--txt)}
+.p-total{font-size:17px;font-weight:800;color:var(--ok);margin-top:8px}
+.p-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.p-act{flex:1;min-width:80px;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-size:11px;font-weight:700;cursor:pointer}
+.p-act:hover{color:var(--txt);border-color:var(--acc)}
+.p-empty{text-align:center;color:var(--mut);padding:40px 20px;font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mis Tarifas</h1>
+  <div class="sub">¿Cuánto cobrar? Respuesta en tiempo real.</div>
+</header>
+
+<div class="tabs">
+  <button class="tab on" id="tabCalc" onclick="setVista('calc')">🧮 Calculadora</button>
+  <button class="tab" id="tabProy" onclick="setVista('proy')">📋 Presupuestos</button>
+</div>
+
+<div id="vCalc">
+<div class="inputs">
+  <div class="fld">
+    <label>Gastos fijos del mes (USD)</label>
+    <div class="row">
+      <input type="range" id="gastos" min="0" max="800" step="10" value="150">
+      <input type="number" id="gastosN" min="0" value="150">
+    </div>
+  </div>
+  <div class="fld">
+    <label>Horas facturables por semana</label>
+    <div class="row">
+      <input type="range" id="horas" min="5" max="40" step="1" value="20">
+      <input type="number" id="horasN" min="1" value="20">
+    </div>
+  </div>
+  <div class="fld">
+    <label>Objetivo mensual neto (USD)</label>
+    <div class="row">
+      <input type="range" id="objetivo" min="200" max="3000" step="50" value="800">
+      <input type="number" id="objetivoN" min="0" value="800">
+    </div>
+  </div>
+  <div class="fld">
+    <label>Impuestos / comisión %</label>
+    <div class="row">
+      <input type="range" id="impuestos" min="0" max="30" step="1" value="0">
+      <input type="number" id="impuestosN" min="0" max="50" value="0">
+    </div>
+  </div>
+</div>
+
+<div class="result">
+  <div class="r-label">Tu tarifa mínima por hora</div>
+  <div class="r-num" id="tarifa">$0</div>
+  <div class="r-sub" id="tarifaSub"></div>
+</div>
+
+<div class="packages" id="packages"></div>
+
+<div class="note">
+  <b>Cómo leerlo:</b> la tarifa mínima cubre gastos + objetivo + impuestos.
+  Los precios de paquetes incluyen un <b>margen de proyecto</b> (horas estimadas × tarifa × 1.3).
+  Si un cliente regatea, baja el margen — nunca la tarifa base.
+</div>
+</div><!-- /vCalc -->
+
+<!-- ===== VISTA PRESUPUESTOS ===== -->
+<div id="vProy" style="display:none">
+  <form class="pform" id="pForm">
+    <div>
+      <label>Cliente / negocio</label>
+      <input id="pCliente" placeholder="ej: Perritos, Barbería X…" required>
+    </div>
+    <div>
+      <label>Concepto del proyecto</label>
+      <input id="pTitulo" placeholder="ej: Web + bot de WhatsApp" required>
+    </div>
+    <div>
+      <label>Vincular a prospecto (opcional)</label>
+      <select id="pProspecto"><option value="">— ninguno —</option></select>
+    </div>
+    <div class="row2">
+      <div><label>Horas estimadas</label><input type="number" id="pHoras" min="0" step="0.5" placeholder="12"></div>
+      <div><label>Tarifa/hora (USD)</label><input type="number" id="pTarifa" min="0" step="1" placeholder="12"></div>
+    </div>
+    <div class="row2">
+      <div><label>Gastos extra (USD)</label><input type="number" id="pGastos" min="0" step="1" placeholder="0"></div>
+      <div><label>Total (auto)</label><input id="pTotal" readonly placeholder="—"></div>
+    </div>
+    <div>
+      <label>Notas</label>
+      <textarea id="pNotas" rows="2" placeholder="alcance, lo que incluye…"></textarea>
+    </div>
+    <button class="btn-save-p" type="submit">💾 Guardar presupuesto</button>
+  </form>
+  <div class="plist" id="pList"></div>
+</div>
+
+<script src="https://sprightly-zabaione-a16415.netlify.app/data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const guardados={};
+
+function sync(slider,numId,fmt2){
+  $(slider).addEventListener('input',()=>{$(numId).value=$(slider).value;calc()});
+  $(numId).addEventListener('input',()=>{
+    const v=Math.max(+$(numId).min||0,+$(numId).value||0);
+    $(numId).value=v;$(slider).value=Math.min(+$(slider).max,v);calc();
+  });
+}
+
+function calc(){
+  const gastos=+$('gastos').value,horas=+$('horas').value,obj=+$('objetivo').value,imp=+$('impuestos').value;
+  // horas/mes = horas/sem * 4.33
+  const horasMes=horas*4.33;
+  // tarifa bruta necesaria: (gastos + objetivo) / (1 - imp/100) / horasMes
+  const tarifa=Math.ceil((gastos+obj)/(1-imp/100)/horasMes);
+  $('tarifa').textContent=fmt(tarifa)+'/h';
+  $('tarifaSub').textContent=`${horasMes.toFixed(0)} h/mes · ${fmt(gastos)} gastos · ${fmt(obj)} objetivo`;
+
+  // paquetes: horas estimadas × tarifa × margen 1.3, redondeado a decena
+  const paquetes=[
+    {n:'Microapp / Bot WhatsApp',h:8,sub:'2-5 días · agenda, sellos, menú'},
+    {n:'Landing page',h:16,sub:'1-2 semanas · web simple + WhatsApp'},
+    {n:'Web + Bot completo',h:32,sub:'2-3 semanas · sitio + asistente'},
+    {n:'Web premium',h:48,sub:'3-4 semanas · diseño a medida'},
+  ];
+  $('packages').innerHTML=paquetes.map(p=>{
+    const precio=Math.ceil(p.h*tarifa*1.3/10)*10;
+    return `<div class="pkg"><div class="pkg-info"><div class="pn">${p.n}</div><div class="ph">~${p.h}h · ${p.sub}</div></div>
+    <div class="pkg-price">${fmt(precio)}<small>recomendado</small></div></div>`;
+  }).join('');
+}
+
+sync('gastos','gastosN');sync('horas','horasN');sync('objetivo','objetivoN');sync('impuestos','impuestosN');
+calc();
+
+/* ================= PRESUPUESTOS ================= */
+const API='https://melodious-naiad-0be505.netlify.app/api/presupuestos';
+const ETQ={cotizado:'COTIZADO',curso:'EN CURSO',completado:'COMPLETADO',pagado:'PAGADO',perdido:'PERDIDO'};
+let proys=[];
+
+function setVista(v){
+  document.getElementById('vCalc').style.display=v==='calc'?'block':'none';
+  document.getElementById('vProy').style.display=v==='proy'?'block':'none';
+  document.getElementById('tabCalc').classList.toggle('on',v==='calc');
+  document.getElementById('tabProy').classList.toggle('on',v==='proy');
+  if(v==='proy')loadProys();
+}
+function fmt2(n){return '$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0})}
+function calcTotal(){
+  const h=+document.getElementById('pHoras').value||0,t=+document.getElementById('pTarifa').value||0,g=+document.getElementById('pGastos').value||0;
+  document.getElementById('pTotal').value=fmt2(h*t+g);
+}
+['pHoras','pTarifa','pGastos'].forEach(id=>document.getElementById(id).addEventListener('input',calcTotal));
+
+async function loadProys(){
+  try{
+    const r=await fetch(API);const d=await r.json();proys=d.presupuestos||[];
+  }catch(e){proys=[]}
+  renderProys();
+}
+function renderProys(){
+  const el=document.getElementById('pList');
+  if(!proys.length){el.innerHTML='<div class="p-empty">Sin presupuestos aún.<br>Llena el formulario y toca "Guardar presupuesto" 💾</div>';return}
+  el.innerHTML=proys.map(p=>`
+    <div class="pcard">
+      <div class="p-top">
+        <div><div class="p-cli">${esc2(p.cliente)}</div>
+        <div class="p-tit">${esc2(p.titulo)}${p.prospecto?' · 🔗 CRM':''} · ${p.creado||''}</div></div>
+        <button class="p-estado pe-${p.estado}" onclick="cycleEstado('${p.id}')" title="Toca para cambiar estado">${ETQ[p.estado]||p.estado}</button>
+      </div>
+      <div class="p-nums">
+        <span><b>${p.horas||0}h</b> × ${fmt2(p.tarifa_hora||0)}/h</span>
+        ${p.gastos?`<span>+ ${fmt2(p.gastos)} gastos</span>`:''}
+        ${p.notas?`<span>${esc2(p.notas.slice(0,50))}</span>`:''}
+      </div>
+      <div class="p-total">${fmt2(p.total)}</div>
+      <div class="p-actions">
+        ${['curso','completado','pagado','perdido'].filter(s=>s!==p.estado).map(s=>
+          `<button class="p-act" onclick="setEstado('${p.id}','${s}')">→ ${ETQ[s]}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+function esc2(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function setEstado(id,est){
+  try{await fetch(API,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,estado:est})});}catch(e){}
+  loadProys();
+}
+function cycleEstado(id){
+  const p=proys.find(x=>x.id===id);if(!p)return;
+  const order=['cotizado','curso','completado','pagado'];
+  const nxt=order[(order.indexOf(p.estado)+1)%order.length]||'cotizado';
+  setEstado(id,nxt);
+}
+document.getElementById('pForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('button');btn.disabled=true;
+  const prospecto=document.getElementById('pProspecto').value;
+  const body={
+    cliente:document.getElementById('pCliente').value.trim(),
+    titulo:document.getElementById('pTitulo').value.trim(),
+    prospecto:prospecto||'',
+    horas:+document.getElementById('pHoras').value||0,
+    tarifa_hora:+document.getElementById('pTarifa').value||0,
+    gastos:+document.getElementById('pGastos').value||0,
+    total:Math.round((+document.getElementById('pHoras').value||0)*(+document.getElementById('pTarifa').value||0)+(+document.getElementById('pGastos').value||0)),
+    estado:'cotizado',
+    notas:document.getElementById('pNotas').value.trim(),
+  };
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.ok){e.target.reset();calcTotal();loadProys();}
+    else alert('Error al guardar');
+  }catch(err){alert('Sin conexión con el servidor')}
+  btn.disabled=false;
+});
+// llenar select de prospectos desde CRM (script tag cross-origin)
+try{
+  if(typeof CRM_DATA!=='undefined'){
+    const sel=document.getElementById('pProspecto');
+    CRM_DATA.prospectos.forEach(p=>{
+      const o=document.createElement('option');o.value=p.slug;
+      o.textContent=p.nombre+(p.ciudad?' — '+p.ciudad:'');
+      sel.appendChild(o);
+    });
+  }
+}catch(e){}
+</script>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
